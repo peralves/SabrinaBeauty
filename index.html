@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- APERÇU : à retirer pour la mise en ligne définitive -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sabrina Beauty — Institut de beauté : ongles, regard, épilations</title>
@@ -153,7 +154,7 @@
           </dl>
         </aside>
 
-        <form id="formulaire">
+        <form id="formulaire" method="dialog">
           <p class="large aide">Les champs marqués d’un * sont obligatoires.</p>
           <label>Prénom *<input name="prenom" autocomplete="given-name" required></label>
           <label>Téléphone *<input name="telephone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 .+\(\)\-]{10,20}" title="Au moins 10 chiffres, par exemple 06 12 34 56 78" required></label>

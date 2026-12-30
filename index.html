@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sabrina Beauty — Institut de beauté : ongles, regard, épilations</title>
+  <meta name="description" content="Sabrina Beauty, institut de beauté : manucure et pose d’ongles, rehaussement et extensions de cils, sourcils, épilations. Ouverture prochaine.">
+  <meta name="theme-color" content="#17110f">
+  <!-- Aperçu lors d’un partage. Au choix du nom de domaine : ajouter canonical et og:url, et mettre l’adresse complète dans og:image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Sabrina Beauty — Ongles, regard, épilations">
+  <meta property="og:description" content="Le soin devient un rituel. Institut de beauté, ouverture prochaine.">
+  <meta property="og:image" content="assets/partage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lumiere.css">
+</head>
+<body>
+
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="barre">
+    <a class="marque" href="#accueil">
+      <span class="marque-script" data-nom="script">Sabrina</span>
+      <span class="marque-caps" data-nom="capitales">Beauty</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#carte">La carte</a>
+      <a href="#lieu">Le lieu</a>
+      <a href="#infos">Infos</a>
+    </nav>
+    <a class="bouton bouton-petit" href="#rendez-vous">Rendez-vous<span class="compteur" id="compteur" hidden></span><span class="sr" id="compteur-texte"></span></a>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- FAÇADE -->
+    <section class="facade" id="accueil">
+      <div class="enseigne">
+        <p class="annonce" data-texte="annonce">Ouverture prochaine</p>
+        <h1>
+          <span class="enseigne-script" data-nom="script">Sabrina</span>
+          <span class="enseigne-caps" data-nom="capitales">Beauty</span>
+        </h1>
+        <p class="metiers">Ongles <i></i> Regard <i></i> Épilations</p>
+        <p class="slogan" data-texte="slogan">Le soin devient un rituel</p>
+        <div class="actions">
+          <a class="bouton" href="#rendez-vous">Prendre rendez-vous</a>
+          <a class="lien" href="#carte">Voir la carte</a>
+        </div>
+      </div>
+
+      <div class="vitrine" aria-hidden="true">
+        <div class="arche">
+          <div class="cannelures"></div>
+          <div class="suspension s1"><b></b></div>
+          <div class="suspension s2"><b></b></div>
+          <div class="suspension s3"><b></b></div>
+          <img class="embleme" src="assets/embleme.png" width="640" height="640" alt="">
+          <div class="comptoir"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LA CARTE -->
+    <section class="carte" id="carte">
+      <div class="tete">
+        <h2>La carte</h2>
+        <p>Composez votre moment : ajoutez les soins qui vous font envie, ils vous suivent jusqu’à la demande de rendez-vous.</p>
+      </div>
+
+      <div class="onglets" role="tablist" aria-label="Catégories de soins"></div>
+      <div id="panneaux"></div>
+      <p class="note" id="note-tarifs" hidden>Tarifs et durées indicatifs, la carte définitive sera publiée à l’ouverture.</p>
+    </section>
+
+    <!-- LE LIEU -->
+    <section class="lieu" id="lieu">
+      <div class="tete">
+        <h2>Un lieu pensé pour ralentir</h2>
+        <p>Des tons sable et crème, du bois cannelé, des miroirs ronds et une lumière basse. Ici, on pose son téléphone et on souffle.</p>
+      </div>
+      <ul class="niches">
+        <li>
+          <div class="niche">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M34 62h52l-4 30a8 8 0 0 1-8 7H46a8 8 0 0 1-8-7zM86 68h5a9 9 0 0 1 0 18h-8M28 104h64M50 50c-7-9 7-13 0-23M66 50c-7-9 7-13 0-23"/></svg>
+          </div>
+          <h3>L’accueil</h3>
+          <p>Un thé ou un café, un fauteuil moelleux. Le rendez-vous commence avant le soin.</p>
+        </li>
+        <li>
+          <div class="niche">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 56c20 26 60 26 80 0M32 70l-8 12M47 77l-4 14M62 78v15M77 75l6 13M90 66l10 11M24 42c20-17 52-19 74-4"/></svg>
+          </div>
+          <h3>La cabine regard</h3>
+          <p>Allongée, les yeux clos, une lumière précise pour le travail et douce pour vous.</p>
+        </li>
+        <li>
+          <div class="niche">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M31 28C36 32 41 42 41 55C41 65 37 70 31 70S21 65 21 55C21 42 26 32 31 28zM19 108V70c0-7 0-11 2-15M43 108V70c0-7 0-11-2-15M60 12C65 16 70 26 70 39C70 49 66 54 60 54S50 49 50 39C50 26 55 16 60 12zM48 108V54c0-7 0-11 2-15M72 108V54c0-7 0-11-2-15M89 28C94 32 99 42 99 55C99 65 95 70 89 70S79 65 79 55C79 42 84 32 89 28zM77 108V70c0-7 0-11 2-15M101 108V70c0-7 0-11-2-15"/></svg>
+          </div>
+          <h3>La table ongles</h3>
+          <p>Le mur de teintes sous les yeux et tout le temps de choisir la bonne.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- RENDEZ-VOUS -->
+    <section class="rdv" id="rendez-vous">
+      <div class="tete">
+        <h2>Votre rendez-vous</h2>
+        <p>Indiquez vos envies, nous vous confirmons le créneau.</p>
+      </div>
+
+      <div class="rdv-grille">
+        <aside class="selection" aria-live="polite">
+          <h3>Votre sélection</h3>
+          <ul id="selection-liste"></ul>
+          <p id="selection-vide">Aucun soin sélectionné pour le moment, <a href="#carte">faites votre choix</a>.</p>
+          <dl id="selection-total" hidden>
+            <div><dt>Durée estimée</dt><dd id="total-duree"></dd></div>
+            <div><dt>Total estimé</dt><dd id="total-prix"></dd></div>
+          </dl>
+        </aside>
+
+        <form id="formulaire">
+          <p class="large aide">Les champs marqués d’un * sont obligatoires.</p>
+          <label>Prénom *<input name="prenom" autocomplete="given-name" required></label>
+          <label>Téléphone *<input name="telephone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 .+\(\)\-]{10,20}" title="Au moins 10 chiffres, par exemple 06 12 34 56 78" required></label>
+          <label>Jour souhaité<input name="jour" type="date"></label>
+          <label>Moment préféré
+            <select name="moment">
+              <option>Peu importe</option>
+              <option>Matin</option>
+              <option>Après-midi</option>
+              <option>Fin de journée</option>
+            </select>
+          </label>
+          <label class="large">Un mot pour nous (facultatif)<textarea name="message" rows="3" maxlength="500"></textarea></label>
+          <p class="large aide">Vos informations servent uniquement à traiter votre demande de rendez-vous. N’indiquez pas d’information de santé ici. <a href="confidentialite.html">Vos données et vos droits</a>.</p>
+          <button class="bouton large" type="submit">Envoyer ma demande</button>
+          <p class="retour large" id="retour" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- INFOS -->
+    <section class="infos" id="infos">
+      <h2 class="sr">Informations pratiques</h2>
+      <div>
+        <h3>Adresse</h3>
+        <p id="info-adresse"></p>
+      </div>
+      <div>
+        <h3>Horaires</h3>
+        <p id="info-horaires"></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p id="info-contact"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img class="embleme" src="assets/embleme-clair.png" width="640" height="640" loading="lazy" alt="">
+    <p class="pied-nom"><span data-nom="script">Sabrina</span> <span data-nom="capitales">Beauty</span></p>
+    <nav class="pied-liens" aria-label="Informations légales">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="cgv.html">Conditions générales</a>
+    </nav>
+    <p>© <span id="annee">2026</span> · Ongles · Regard · Épilations</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

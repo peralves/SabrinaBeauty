@@ -1,0 +1,216 @@
+/* Palette tirée des logos (or rosé), de la devanture (noir chaud)
+   et de l'intérieur (sable, crème, lumière dorée). */
+:root {
+  --nuit: #17110f;
+  --cacao: #4a2e23;
+  --cuivre: #8a5238;
+  --or-rose: #d6a283;
+  --lueur: #ffdcae;
+  --sable: #e6d6c2;
+  --creme: #f5ede2;
+  --serif: "Marcellus", Georgia, serif;
+  --script: "Allura", cursive;
+  --texte: "Jost", "Segoe UI", sans-serif;
+  --marge: clamp(1.25rem, 6vw, 6rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { font: 300 1.0625rem/1.7 var(--texte); color: var(--cacao); background: var(--creme); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+ul { list-style: none; }
+h1, h2, h3 { font-weight: 400; line-height: 1.15; }
+h2 { font: 400 clamp(2rem, 4.5vw, 3.25rem)/1.15 var(--serif); }
+h3 { font: 400 1.25rem/1.3 var(--serif); }
+:focus-visible { outline: 2px solid var(--cuivre); outline-offset: 3px; }
+.facade :focus-visible, .barre :focus-visible { outline-color: var(--lueur); }
+
+/* ---------- Barre ---------- */
+.barre {
+  position: fixed; inset: 0 0 auto; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  height: 4.5rem; padding: 0 var(--marge);
+  background: rgb(23 17 15 / .94); color: var(--sable);
+  border-bottom: 1px solid rgb(214 162 131 / .22);
+}
+.marque { display: flex; align-items: baseline; gap: .45rem; text-decoration: none; color: var(--or-rose); white-space: nowrap; }
+.marque-script { font: 2rem/1 var(--script); }
+.marque-caps { font: .8rem var(--serif); letter-spacing: .28em; text-transform: uppercase; }
+.barre nav { display: flex; gap: 2.25rem; }
+.barre nav a { padding: .4rem 0; }
+.barre nav a { text-decoration: none; font-size: .95rem; }
+.barre nav a:hover { color: var(--lueur); }
+
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  padding: .95rem 2rem; border: 0; border-radius: 99px; cursor: pointer;
+  background: linear-gradient(105deg, #d6a283, #ddad8d 50%, #d6a283);
+  color: var(--nuit); font: 400 1rem var(--texte); text-decoration: none;
+  transition: filter .2s;
+}
+.bouton:hover { filter: brightness(1.03); }
+.bouton-petit { padding: .5rem 1.25rem; font-size: .92rem; }
+.compteur { min-width: 1.35rem; height: 1.35rem; border-radius: 99px; background: var(--nuit); color: var(--lueur); font-size: .78rem; line-height: 1.35rem; text-align: center; }
+
+/* ---------- Façade ---------- */
+.facade {
+  min-height: 100svh; padding: 7rem var(--marge) 0;
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center;
+  background: radial-gradient(60% 55% at 74% 70%, rgb(255 190 120 / .13), transparent), var(--nuit);
+  color: var(--sable); overflow: hidden;
+}
+.enseigne { padding-bottom: 4rem; text-align: center; }
+.annonce { font-size: .95rem; color: var(--or-rose); margin-bottom: 1.5rem; }
+.enseigne h1 { color: #ffe9d2; text-shadow: 0 0 18px rgb(255 196 135 / .55), 0 0 60px rgb(255 170 100 / .3); }
+.enseigne-script { display: block; font: clamp(5rem, 11vw, 10.5rem)/.95 var(--script); }
+.enseigne-caps { display: block; font: clamp(1.5rem, 3.4vw, 3rem)/1.2 var(--serif); letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; }
+.metiers { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; font: 1.05rem var(--serif); letter-spacing: .06em; color: var(--or-rose); }
+.metiers i { width: 4px; height: 4px; background: currentColor; transform: rotate(45deg); }
+.slogan { margin-top: .75rem; font-size: 1.05rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.75rem; margin-top: 2.5rem; }
+.lien { text-underline-offset: .4em; text-decoration-color: var(--or-rose); }
+
+/* La vitrine : l'arche rétro-éclairée du salon */
+.vitrine { align-self: end; justify-self: center; width: min(100%, 27rem); }
+.arche {
+  position: relative; height: min(76vh, 40rem); overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(#b99874, #d9bf9e 70%, #a98766);
+  border: 2px solid var(--lueur); border-bottom: 0;
+  box-shadow: 0 0 22px rgb(255 205 145 / .75), 0 0 90px rgb(255 175 100 / .35), inset 0 0 40px rgb(255 232 200 / .85);
+}
+.cannelures {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, rgb(74 46 35 / .22) 0, rgb(255 240 215 / .3) 7px, rgb(255 240 215 / .08) 14px, rgb(74 46 35 / .22) 18px);
+  -webkit-mask: linear-gradient(transparent 4%, #000 45%);
+  mask: linear-gradient(transparent 4%, #000 45%);
+}
+.suspension { position: absolute; top: 0; width: 1px; background: rgb(74 46 35 / .6); }
+.suspension b { position: absolute; bottom: -2.2rem; left: -1.1rem; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #fffaf0 12%, #ffdca8 45%, rgb(255 214 160 / .35)); box-shadow: 0 0 30px 8px rgb(255 220 165 / .65); }
+.s1 { left: 22%; height: 24%; }
+.s2 { left: 50%; height: 12%; }
+.s3 { left: 78%; height: 19%; }
+.comptoir {
+  position: absolute; left: 8%; right: 8%; bottom: 0; height: 23%;
+  border-radius: 3rem 3rem 0 0;
+  background: linear-gradient(90deg, #cdb598, #f6ead9 35%, #efe0cb 65%, #c4aa8b);
+  box-shadow: inset 0 5px 8px #fff3df, 0 -6px 26px rgb(255 224 175 / .7);
+}
+
+/* Emblème : trait sur fond transparent, posé sur le mur avec un halo doux */
+.arche .embleme {
+  position: absolute; left: 50%; top: 25%; width: 80%; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(255 246 232 / .95) 62%, rgb(255 236 208 / .6) 82%, transparent);
+}
+
+/* Allumage de l'enseigne, une seule fois */
+@media (prefers-reduced-motion: no-preference) {
+  .enseigne h1 { animation: allumage 1.8s ease-out both; }
+  .arche { animation: eclairage 2.2s .3s ease-out both; }
+  @keyframes allumage { from { opacity: .12; text-shadow: none; } }
+  @keyframes eclairage { from { filter: brightness(.3); } }
+}
+
+/* ---------- Sections ---------- */
+.carte, .lieu, .rdv { padding: clamp(4.5rem, 9vw, 8rem) var(--marge); }
+.tete { max-width: 40rem; margin: 0 auto 3rem; text-align: center; }
+.tete p { margin-top: 1rem; }
+
+/* ---------- Carte ---------- */
+.onglets { display: flex; justify-content: center; gap: clamp(.5rem, 3vw, 2rem); margin-bottom: 2.5rem; }
+.onglets button {
+  min-width: clamp(6rem, 14vw, 10rem); padding: 1.6rem 1rem .9rem; cursor: pointer;
+  border: 1px solid rgb(154 95 67 / .4); border-bottom: 0; border-radius: 999px 999px 0 0;
+  background: transparent; color: var(--cacao); font: 1.15rem var(--serif);
+  transition: background .25s;
+}
+.onglets button:hover { background: var(--sable); }
+.onglets button[aria-selected="true"] { background: var(--cacao); border-color: var(--cacao); color: var(--lueur); }
+.panneau { max-width: 54rem; margin: 0 auto; }
+.intro { text-align: center; font: 1.2rem/1.6 var(--serif); margin-bottom: 1.5rem; color: var(--cuivre); }
+.soins li { display: grid; grid-template-columns: 1fr auto auto; gap: 1.5rem; align-items: center; padding: 1.35rem 0; border-bottom: 1px solid rgb(154 95 67 / .25); }
+.soin-nom p { font-size: .92rem; opacity: .85; }
+.prix { font: 1.35rem var(--serif); white-space: nowrap; }
+.ajouter { width: 6.5rem; padding: .45rem 0; cursor: pointer; border: 1px solid var(--cuivre); border-radius: 99px; background: transparent; color: var(--cacao); font: 400 .92rem var(--texte); }
+.ajouter:hover { background: var(--sable); }
+.ajouter[aria-pressed="true"] { background: var(--cuivre); color: #fff8ee; }
+.note { text-align: center; margin-top: 1.5rem; font-size: .88rem; }
+
+/* ---------- Le lieu ---------- */
+.lieu { background: var(--sable); }
+.niches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); max-width: 68rem; margin: 0 auto; text-align: center; }
+.niche {
+  display: grid; place-items: center; aspect-ratio: 3 / 4; max-width: 14rem; margin: 0 auto 1.5rem;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(#f9efe1, #dcc5a8);
+  box-shadow: inset 0 12px 30px #fff6e6, 0 0 30px rgb(255 224 175 / .9);
+}
+.niche svg { width: 55%; fill: none; stroke: var(--cuivre); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.niches p { margin-top: .5rem; }
+
+/* ---------- Rendez-vous ---------- */
+.rdv-grille { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(2rem, 5vw, 4rem); max-width: 68rem; margin: 0 auto; align-items: start; }
+.selection { background: var(--nuit); color: var(--sable); padding: 4rem 2rem 2rem; border-radius: 12rem 12rem 1rem 1rem; }
+.selection h3 { text-align: center; color: var(--lueur); margin-bottom: 1.5rem; }
+.selection li { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid rgb(214 162 131 / .25); }
+.selection li button { background: none; border: 0; color: var(--or-rose); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+#selection-vide { text-align: center; }
+dl { margin-top: 1.25rem; }
+dl div { display: flex; justify-content: space-between; }
+dd { font: 1.2rem var(--serif); color: var(--lueur); }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+label { display: grid; gap: .35rem; font-size: .92rem; font-weight: 400; }
+input, select, textarea { width: 100%; min-height: 3rem; padding: .7rem .9rem; border: 1px solid rgb(154 95 67 / .4); border-radius: .6rem; background: #fffaf3; color: var(--cacao); font: 300 1rem var(--texte); }
+textarea { resize: vertical; }
+.large { grid-column: 1 / -1; }
+.retour:empty { display: none; }
+.retour { text-align: center; }
+
+/* ---------- Infos et pied ---------- */
+.infos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 4rem var(--marge); background: var(--cacao); color: var(--sable); text-align: center; }
+.infos h3 { color: var(--lueur); margin-bottom: .5rem; }
+footer { background: var(--nuit); color: var(--sable); text-align: center; padding: 3rem var(--marge); font-size: .88rem; }
+footer .embleme { width: 9rem; margin: 0 auto 1rem; }
+.pied-nom { font: 1.4rem var(--serif); color: var(--or-rose); margin-bottom: .5rem; }
+
+/* ---------- Accessibilité et pied de page ---------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.evitement { position: fixed; top: .5rem; left: .5rem; z-index: 20; padding: .6rem 1rem; border-radius: .5rem; background: var(--creme); color: var(--nuit); transform: translateY(-200%); }
+.evitement:focus { transform: none; }
+main:focus { outline: none; }
+.aide { font-size: .88rem; }
+.pied-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; margin: 1rem 0; }
+
+/* ---------- Pages légales ---------- */
+.legal { max-width: 46rem; margin: 0 auto; padding: 9rem var(--marge) 5rem; }
+.legal h1 { font: 400 clamp(2rem, 5vw, 3rem)/1.15 var(--serif); margin-bottom: 1.5rem; }
+.legal h2 { font-size: 1.4rem; margin: 2.5rem 0 .75rem; }
+.legal p { margin-bottom: .75rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.champ { background: #ffe0a8; color: var(--nuit); padding: 0 .35rem; border-radius: .25rem; }
+.maj { margin-top: 3rem; font-size: .88rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  html { scroll-padding-top: 7rem; }
+  .barre:has(nav) { flex-wrap: wrap; align-content: center; height: 6.75rem; row-gap: .25rem; }
+  .barre:not(:has(nav)) .marque-script { font-size: 1.5rem; }
+  .barre nav { order: 3; width: 100%; justify-content: center; }
+  .marque-script { font-size: 1.7rem; }
+  .marque-caps { font-size: .65rem; letter-spacing: .18em; }
+  .facade { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 8rem; }
+  .enseigne { padding-bottom: 3.5rem; }
+  .vitrine { width: min(100%, 21rem); }
+  .arche { height: 27rem; }
+  .niches, .rdv-grille, .infos { grid-template-columns: minmax(0, 1fr); }}
+@media (max-width: 520px) {
+  .soins li { grid-template-columns: 1fr auto; gap: .5rem 1rem; }
+  .soin-nom { grid-column: 1 / -1; }
+  .ajouter { justify-self: end; }
+  form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

@@ -173,4 +173,69 @@
     sameAs: c.instagram ? ["https://instagram.com/" + c.instagram] : undefined,
   };
   document.head.append(el("script", { type: "application/ld+json" }, JSON.stringify(fiche)));
+
+  /* ---- L'œil qui s'ouvre au survol de la cabine regard ---- */
+  const oeil = $(".oeil");
+  if (oeil) {
+    const niche = oeil.closest("li");
+    const trait = (classe) => oeil.querySelector("." + classe);
+    const melange = (a, b, o) => a + (b - a) * o;
+
+    // Œil gauche : coin interne en bas à gauche, coin externe relevé à droite
+    // Cils : [position sur la paupière, x fermé, y fermé, x ouvert, y ouvert]
+    const cils = [
+      [0.3, -7, 9, -6, -9], [0.43, -4, 11, -2, -13], [0.54, -1, 13, 3, -16], [0.64, 3, 13, 8, -17],
+      [0.73, 6, 13, 12, -16], [0.82, 9, 11, 15, -14], [0.9, 11, 8, 16, -10],
+    ];
+
+    // o = 0 : fermé, o = 1 : ouvert
+    function dessiner(o) {
+      const h1 = [36, melange(76, 43, o)], h2 = [melange(72, 70, o), melange(80, 34, o)]; // paupière haute
+      const b1 = [melange(36, 40, o), melange(76, 74, o)], b2 = [melange(72, 76, o), melange(80, 72, o)]; // paupière basse
+      const haut = `M20 62C${h1} ${h2} 98 54`;
+      trait("haut").setAttribute("d", haut);
+      trait("bas").setAttribute("d", `M20 62C${b1} ${b2} 98 54`);
+      trait("contour").setAttribute("d", `${haut}C${b2} ${b1} 20 62Z`);
+      trait("virgule").setAttribute("d", `M98 54q7 ${melange(0, -2, o)} 12 ${melange(-4, -9, o)}`);
+      const point = (t, i) => (1 - t) ** 3 * [20, 62][i] + 3 * t * (1 - t) ** 2 * h1[i] + 3 * t * t * (1 - t) * h2[i] + t ** 3 * [98, 54][i];
+      trait("cils").setAttribute("d", cils.map(([t, fx, fy, ox, oy]) => {
+        const x = melange(fx, ox, o), y = melange(fy, oy, o);
+        return `M${point(t, 0)} ${point(t, 1)}q${x * 0.15} ${y * 0.8} ${x} ${y}`;
+      }).join(""));
+      trait("sourcil").setAttribute("transform", `translate(0 ${-13 * o})`);
+    }
+    dessiner(0);
+    const sansMouvement = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Un cycle : s'ouvre, reste ouvert, se referme, puis se repose
+    const etapes = [[0, 0], [150, 0], [700, 1], [2300, 1], [2750, 0], [3800, 0]];
+    let image = 0;
+    let ouverture = 0;
+    const animer = (depart) => (maintenant) => {
+      const t = (maintenant - depart) % etapes[etapes.length - 1][0];
+      const k = etapes.findIndex(([fin]) => fin > t);
+      const [t0, v0] = etapes[k - 1];
+      const [t1, v1] = etapes[k];
+      const p = (t - t0) / (t1 - t0);
+      ouverture = v0 + (v1 - v0) * p * p * (3 - 2 * p);
+      dessiner(ouverture);
+      image = requestAnimationFrame(animer(depart));
+    };
+    niche.addEventListener("mouseenter", () => {
+      if (sansMouvement) return;
+      cancelAnimationFrame(image);
+      image = requestAnimationFrame((debut) => animer(debut)(debut));
+    });
+    niche.addEventListener("mouseleave", () => {
+      cancelAnimationFrame(image);
+      const de = ouverture;
+      const fermer = (debut) => (maintenant) => {
+        const p = Math.min(1, (maintenant - debut) / 250);
+        ouverture = de * (1 - p);
+        dessiner(ouverture);
+        if (p < 1) image = requestAnimationFrame(fermer(debut));
+      };
+      image = requestAnimationFrame((debut) => fermer(debut)(debut));
+    });
+  }
 })();

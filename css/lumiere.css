@@ -94,4 +94,11 @@
   input:hover, select:hover, textarea:hover, input:focus, select:focus, textarea:focus {
     border-color: var(--or-rose); box-shadow: 0 0 18px rgb(255 200 135 / .55);
   }
+
+  /* Icônes du lieu : une petite scène qui se rejoue de temps en temps pendant le survol */
+  .niches li:hover .vapeur { animation: vapeur 2.8s ease-in-out infinite; }
+  @keyframes vapeur { 65%, 100% { transform: translateY(-24px); } }
+
+  .niches li:hover .vernis { animation: houle 1.8s linear infinite; }
+  @keyframes houle { to { transform: translateX(-32px); } }
 }
